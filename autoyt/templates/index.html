@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  <p>Create a project by entering a topic. New projects appear in the table below. The worker will pick up <code>RESEARCH</code> tasks and populate sources + facts.</p>
+
+  <form id="createForm">
+    <input type="text" id="topic" placeholder="Topic (e.g., 'How black holes form')" required />
+    <input type="number" id="duration" placeholder="Seconds (60–1800)" min="60" max="1800" />
+    <button type="submit">Create Project</button>
+  </form>
+
+  <h3 style="margin-top:1rem;">Projects</h3>
+  <table id="projectsTable">
+    <thead><tr><th>Created</th><th>Topic</th><th>Duration</th><th>Status</th><th>ID</th><th>Actions</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h3 style="margin-top:2rem;">Tasks (all projects)</h3>
+  <table id="tasksTable">
+    <thead><tr><th>Created</th><th>Project ID</th><th>Kind</th><th>Status</th><th>Tries</th><th>Max</th><th>Depends</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h3 style="margin-top:2rem;">Research (latest project)</h3>
+  <div id="researchPanel">
+    <div class="muted">Select a project row to load research.</div>
+  </div>
+{% endblock %}
